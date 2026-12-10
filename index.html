@@ -3,99 +3,254 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wayledger Support</title>
-<meta name="description" content="Help for Wayledger, the private automatic mileage tracker for iPhone. Everything stays on your iPhone.">
+<title>Wayledger — Private IRS Mileage Tracker for iPhone ($4.99 Once)</title>
+<meta name="description" content="Automatic IRS mileage tracker for iPhone. Try 15 drives free, then pay $4.99 once for unlimited tracking and lifetime updates. No subscription, no account, 100% private.">
+<meta property="og:title" content="Wayledger — IRS Mileage Tracker Without the $120/yr Subscription">
+<meta property="og:description" content="Automatic drive detection, IRS-ready PDF & CSV reports, and private iCloud sync. Try 15 drives free, unlock forever for $4.99.">
+<meta property="og:type" content="website">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
+<div class="wrap wide">
   <header class="site">
-    <img src="icon.png" alt="">
+    <img src="icon.png" alt="Wayledger app icon">
     <a class="brand" href="./">Wayledger</a>
-    <nav><a href="./" aria-current="page">Support</a><a href="privacy.html">Privacy</a></nav>
+    <nav>
+      <a href="./" aria-current="page">Home</a>
+      <a href="#calculator">IRS Calculator</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
   </header>
 
-  <h1>Wayledger Support</h1>
-  <p class="lede">Automatic mileage tracking for iPhone that keeps every drive on your phone — no account, no servers.</p>
+  <section class="hero">
+    <div class="pill">Pay $4.99 once · No subscription</div>
+    <h1>IRS mileage tracking without the $120/year bill.</h1>
+    <p class="lede">Wayledger records your drives automatically in the background, calculates your IRS business deduction, and exports tax-ready PDF and CSV reports. Everything stays on your iPhone and private iCloud.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://apps.apple.com/us/app/wayledger-mileage-log/id6819095875">Download on the App Store</a>
+      <a class="btn btn-secondary" href="#calculator">Estimate your IRS deduction</a>
+    </div>
+    <div class="trust-row">
+      <span>15 free drives included</span>
+      <span>$4.99 one-time Lifetime unlock</span>
+      <span>No account or cloud servers</span>
+      <span>Auto-updating IRS rates</span>
+    </div>
+  </section>
 
-  <div class="card contact">
-    <h2>Contact</h2>
-    <p>Email <a href="mailto:cowens321@icloud.com?subject=Wayledger%20support">cowens321@icloud.com</a>. Include your iPhone model, iOS version and what happened. Please don’t send your trip history — it isn’t needed.</p>
+  <section class="shot-grid" aria-label="Wayledger iPhone screenshots">
+    <img src="img/01-lifetime-value.jpg" alt="Wayledger Trips screen showing monthly IRS work mileage value and $4.99 one-time pricing" loading="eager">
+    <img src="img/02-swipe-review.jpg" alt="Wayledger Review screen with route map and swipe right for Work, left for Personal" loading="lazy">
+    <img src="img/03-irs-reports.jpg" alt="Wayledger Reports screen for one-tap IRS PDF and CSV tax reports" loading="lazy">
+  </section>
+
+  <section class="card" id="calculator">
+    <div class="pill">Free tool · Official IRS rate</div>
+    <h2>IRS Business Mileage Deduction Calculator</h2>
+    <p class="muted">See how much your business driving is worth and how fast Wayledger pays for itself. Pulls live from Wayledger’s verified IRS rate feed.</p>
+
+    <div class="calc-grid">
+      <div>
+        <div class="field">
+          <label for="calc-period">How do you want to enter miles?</label>
+          <select id="calc-period">
+            <option value="weekly" selected>Miles per week</option>
+            <option value="monthly">Miles per month</option>
+            <option value="yearly">Miles per year</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="calc-miles">Business miles (<span id="calc-unit-label">per week</span>)</label>
+          <input id="calc-miles" type="number" min="0" max="100000" step="10" value="150">
+          <input id="calc-slider" type="range" min="10" max="1000" step="10" value="150" aria-label="Business miles slider">
+        </div>
+        <div class="field">
+          <label for="calc-rate">IRS standard business rate</label>
+          <select id="calc-rate">
+            <option value="0.760" selected>2026 H2 (Jul–Dec) — $0.760/mi (IR-2026-29)</option>
+            <option value="0.725">2026 H1 (Jan–Jun) — $0.725/mi (IR-2025-128)</option>
+            <option value="0.700">2025 — $0.700/mi (IR-2024-312)</option>
+            <option value="0.670">2024 — $0.670/mi (IR-2023-239)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-output" aria-live="polite">
+        <div class="muted">Estimated annual IRS deduction</div>
+        <div class="calc-big" id="calc-annual">$5,928</div>
+        <div class="calc-meta" id="calc-breakdown">7,800 business miles/year at $0.760/mi</div>
+        <div class="calc-meta" id="calc-breakeven">Wayledger ($4.99 once) pays for itself in 7 business miles.</div>
+        <div class="calc-badge" id="calc-savings">Save ~$355 over 3 years vs a $120/yr app</div>
+      </div>
+    </div>
+    <p class="muted" style="margin: 16px 0 0; font-size: 13px;">Estimate only based on IRS standard business mileage rates; Wayledger does not provide tax advice. Verified rate source: <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates">irs.gov</a>.</p>
+  </section>
+
+  <h2>Built for self-employed drivers, realtors, and contractors</h2>
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>Automatic, battery-friendly tracking</h3>
+      <p>Uses iOS low-power motion and location detection so GPS runs only while you drive. No remembering to tap Start.</p>
+    </div>
+    <div class="feature">
+      <h3>Swipe or auto-sort by working hours</h3>
+      <p>Swipe right for Work, left for Personal, or set your weekday work hours and let Wayledger classify drives automatically.</p>
+    </div>
+    <div class="feature">
+      <h3>IRS-ready PDF &amp; CSV in one tap</h3>
+      <p>Includes date, start/end locations, business purpose, billable miles, vehicle, tolls, parking, and exact per-drive IRS rate.</p>
+    </div>
+    <div class="feature">
+      <h3>100% private by design</h3>
+      <p>Zero accounts, zero analytics, and zero Wayledger servers. Sync across your own iPhones using your private iCloud.</p>
+    </div>
   </div>
 
-  <div class="card">
-    <h2>Recording drives</h2>
-    <details>
-      <summary>A drive wasn’t recorded</summary>
-      <p>Open <strong>Settings › Tracking</strong> in Wayledger. The Tracking check at the top says whether your next drive will be recorded and has a Fix button for anything that’s off. The most common causes:</p>
-      <ol>
-        <li>Location access isn’t set to <strong>Always</strong>, or Precise Location is off.</li>
-        <li>Wayledger was swiped away in the app switcher. iOS won’t wake a force-quit app for drives until you open it again.</li>
-        <li>Tracking is paused, or Location Services is off for the whole iPhone.</li>
-      </ol>
-      <p>If Wayledger noticed you moved but didn’t record a drive, the Trips screen shows a <strong>Possible missed drive</strong> card. Tap <strong>Add drive</strong> to log it, or add any trip with <strong>+ › Add trip manually</strong>.</p>
-    </details>
-    <details>
-      <summary>How do I set location to “Always”?</summary>
-      <ol>
-        <li>Open the <strong>Settings</strong> app and scroll down to <strong>Wayledger</strong> (or go to Settings › Apps › Wayledger).</li>
-        <li>Tap <strong>Location</strong>.</li>
-        <li>Choose <strong>Always</strong> and turn on <strong>Precise Location</strong>.</li>
-      </ol>
-      <p>If you don’t see a Location row, open Wayledger and tap <strong>Allow</strong> in the red banner first — iOS only lists permissions an app has asked for.</p>
-    </details>
-    <details>
-      <summary>Does Wayledger drain my battery?</summary>
-      <p>While you’re parked, Wayledger uses iOS’s low-power location monitoring. GPS runs only while you’re likely driving and stops when the drive ends.</p>
-    </details>
-    <details>
-      <summary>Why is the distance different from my map app?</summary>
-      <p>Wayledger measures the route you actually drove, filtering out GPS noise. If a section had no signal (a tunnel or parking garage), the drive shows a signal gap; you choose whether to include the estimated distance for it. You can also set any drive’s distance yourself on its detail screen.</p>
-    </details>
-  </div>
+  <section class="card">
+    <h2>Wayledger vs subscription mileage apps</h2>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th class="wl">Wayledger</th>
+            <th>Typical subscription apps</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Price</td>
+            <td class="wl">$4.99 once (after 15 free drives)</td>
+            <td>$60 to $140 every year</td>
+          </tr>
+          <tr>
+            <td>3-year cost</td>
+            <td class="wl">$4.99 total</td>
+            <td>$180 to $420</td>
+          </tr>
+          <tr>
+            <td>Account required</td>
+            <td class="wl">None</td>
+            <td>Email &amp; cloud account required</td>
+          </tr>
+          <tr>
+            <td>Where GPS drives live</td>
+            <td class="wl">Your iPhone &amp; private iCloud only</td>
+            <td>Company cloud servers</td>
+          </tr>
+          <tr>
+            <td>IRS rate updates</td>
+            <td class="wl">Automatic &amp; verified</td>
+            <td>Automatic</td>
+          </tr>
+          <tr>
+            <td>Tax-ready PDF &amp; CSV</td>
+            <td class="wl">Included (no upsell tier)</td>
+            <td>Often locked behind Pro tier</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
-  <div class="card">
-    <h2>Work and Personal</h2>
-    <details>
-      <summary>Classifying drives</summary>
-      <p>Drives that still need a decision appear on the Trips screen. Swipe right for Work, left for Personal — or tap Work or Personal in the notification after a drive. Classified drives move to <strong>Trips › Logged drives</strong>, where you can change them anytime.</p>
-    </details>
-    <details>
-      <summary>Log drives automatically by working hours</summary>
-      <p>In <strong>Settings › Working hours</strong>, choose your work days and hours. Drives that start during those hours are logged as Work; everything else is logged as Personal. Each automatic choice sends a notification with a one-tap switch, and you can change any drive later.</p>
-    </details>
-    <details>
-      <summary>How is the mileage value calculated?</summary>
-      <p>Each Work drive is valued at the rate you choose — the IRS business rate for the drive’s date, or your own rate per mile — and rounded to the cent, then the drives are added up. Wayledger estimates mileage value; it doesn’t give tax advice.</p>
-    </details>
-  </div>
+  <section class="card contact" id="support">
+    <h2>Need help or have a question?</h2>
+    <p>Visit the <a href="support.html">Support &amp; FAQ page</a> for setup guides (Location permissions, Working Hours, iCloud sync, and restoring purchases) or email <a href="mailto:cowens321@icloud.com?subject=Wayledger%20support">cowens321@icloud.com</a> directly.</p>
+    <div class="hero-actions" style="margin-top: 14px;">
+      <a class="btn btn-primary" href="https://apps.apple.com/us/app/wayledger-mileage-log/id6819095875">Get Wayledger on the App Store</a>
+      <a class="btn btn-secondary" href="support.html">Read Support FAQ</a>
+    </div>
+  </section>
 
-  <div class="card">
-    <h2>Reports</h2>
-    <details>
-      <summary>Creating and sending a report</summary>
-      <p>Open <strong>Reports</strong>, choose a month, year or custom range, and export a PDF or CSV. Use the share button to email it from your own Mail app. To send it automatically each month, see <strong>Settings › Automatic monthly email</strong>.</p>
-    </details>
-  </div>
-
-  <div class="card">
-    <h2>Your data</h2>
-    <details>
-      <summary>Where is my data stored?</summary>
-      <p>Only on your iPhone. Wayledger has no account and no servers; the developer can’t see your drives. Details are in the <a href="privacy.html">Privacy Policy</a>.</p>
-    </details>
-    <details>
-      <summary>Backing up or moving to a new iPhone</summary>
-      <p>In <strong>Settings › Privacy &amp; data</strong>, tap <strong>Create encrypted backup</strong> to make a password-protected backup file, save it somewhere safe (for example Files), and use <strong>Restore from backup…</strong> on the new iPhone. Keep the password — it can’t be recovered.</p>
-    </details>
-    <details>
-      <summary>Deleting your data</summary>
-      <p>Delete individual drives from their detail screen, set old routes to delete automatically, or erase everything in <strong>Settings › Privacy &amp; data</strong>. Deleting the app also deletes its data.</p>
-    </details>
-  </div>
-
-  <footer>Wayledger · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:cowens321@icloud.com">cowens321@icloud.com</a></footer>
+  <footer>
+    <span>Wayledger · Private IRS Mileage Tracker for iPhone (iOS 26+)</span>
+    <span><a href="support.html">Support</a> · <a href="privacy.html">Privacy Policy</a> · <a href="mailto:cowens321@icloud.com">cowens321@icloud.com</a></span>
+  </footer>
 </div>
+
+<script>
+(function () {
+  const periodEl = document.getElementById("calc-period");
+  const milesEl = document.getElementById("calc-miles");
+  const sliderEl = document.getElementById("calc-slider");
+  const rateEl = document.getElementById("calc-rate");
+  const unitLabel = document.getElementById("calc-unit-label");
+  const annualEl = document.getElementById("calc-annual");
+  const breakdownEl = document.getElementById("calc-breakdown");
+  const breakevenEl = document.getElementById("calc-breakeven");
+  const savingsEl = document.getElementById("calc-savings");
+
+  const config = {
+    weekly:  { mult: 52, label: "per week",  min: 10, max: 1000, step: 10, def: 150 },
+    monthly: { mult: 12, label: "per month", min: 50, max: 4000, step: 50, def: 650 },
+    yearly:  { mult: 1,  label: "per year",  min: 500, max: 40000, step: 250, def: 8000 }
+  };
+
+  function fmtMoney(n) {
+    return "$" + Math.round(n).toLocaleString("en-US");
+  }
+
+  function update() {
+    const cfg = config[periodEl.value];
+    const miles = Math.max(0, parseFloat(milesEl.value) || 0);
+    const rate = parseFloat(rateEl.value) || 0.76;
+    const annualMiles = miles * cfg.mult;
+    const annualDeduction = annualMiles * rate;
+    const payOffMiles = Math.max(1, Math.ceil(4.99 / rate));
+    const threeYearSavings = Math.round(120 * 3 - 4.99);
+
+    annualEl.textContent = fmtMoney(annualDeduction);
+    breakdownEl.textContent = Math.round(annualMiles).toLocaleString("en-US") + " business miles/year at $" + rate.toFixed(3) + "/mi";
+    breakevenEl.textContent = "Wayledger ($4.99 once) pays for itself in " + payOffMiles + " business miles.";
+    savingsEl.textContent = "Save ~$" + threeYearSavings + " over 3 years vs a $120/yr app";
+  }
+
+  periodEl.addEventListener("change", function () {
+    const cfg = config[periodEl.value];
+    unitLabel.textContent = cfg.label;
+    sliderEl.min = cfg.min;
+    sliderEl.max = cfg.max;
+    sliderEl.step = cfg.step;
+    milesEl.value = cfg.def;
+    sliderEl.value = cfg.def;
+    update();
+  });
+
+  milesEl.addEventListener("input", function () {
+    sliderEl.value = Math.min(parseFloat(sliderEl.max), Math.max(parseFloat(sliderEl.min), parseFloat(milesEl.value) || 0));
+    update();
+  });
+
+  sliderEl.addEventListener("input", function () {
+    milesEl.value = sliderEl.value;
+    update();
+  });
+
+  rateEl.addEventListener("change", update);
+
+  // Live-load verified IRS rates so 2027 appears automatically once published.
+  fetch("rates/irs-business-rates.json")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data || !Array.isArray(data.entries) || !data.entries.length) return;
+      const entries = data.entries.slice().reverse();
+      rateEl.innerHTML = "";
+      entries.forEach(function (e, i) {
+        const opt = document.createElement("option");
+        opt.value = e.rate;
+        const period = e.start.slice(0, 4) + (e.start.slice(5) === "01-01" && e.end.slice(5) === "12-31" ? "" : " (" + e.start.slice(5, 7) + "–" + e.end.slice(5, 7) + ")");
+        opt.textContent = period + " — $" + Number(e.rate).toFixed(3) + "/mi (" + e.notice + ")";
+        if (i === 0) opt.selected = true;
+        rateEl.appendChild(opt);
+      });
+      update();
+    })
+    .catch(function () {});
+
+  update();
+})();
+</script>
 </body>
 </html>
